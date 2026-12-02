@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Register | Secure Login System{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Create account</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username</label>
+    <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username">
+    <label>Email</label>
+    <input type="email" name="email" required autocomplete="email">
+    <label>Password</label>
+    <input type="password" name="password" required minlength="8" autocomplete="new-password">
+    <small>At least 8 characters, including uppercase, lowercase and a number.</small>
+    <button type="submit">Register</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}
